@@ -1,0 +1,23 @@
+services:
+  wyze-bridge:
+    container_name: wyze-bridge
+    image: mrlt8/wyze-bridge:latest
+    # network_mode: host is required for Colima to allow TUTK UDP hole punching
+    network_mode: host
+    environment:
+      # These credentials are required to authenticate with Wyze API
+      # We recommend passing these in via a .env file locally
+      - WYZE_EMAIL=${WYZE_EMAIL}
+      - WYZE_PASSWORD=${WYZE_PASSWORD}
+      - WYZE_API_ID=${WYZE_API_ID}
+      - WYZE_API_KEY=${WYZE_API_KEY}
+      - WB_AUTH=False
+      
+      # For v4, some users need to tweak the tutk protocol options
+      # We'll leave the defaults unless it struggles to connect
+      - ENABLE_AUDIO=False
+      - ROTATE_DOOR=True
+      - FRESH_DATA=True
+      - IGNORE_BIND=True
+      - NET_MODE=LAN
+      - WB_IP=192.168.0.156
